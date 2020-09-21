@@ -48,6 +48,8 @@ Thoughts on this:
  - it could be that the host does not match (localhost != 172.24.0.5) and that causes the denial
  - or it could be that there is a stray ' in the username.
 
+See [issue](https://github.com/cBioPortal/cbioportal/issues/7886) on the cBioPortal GitHub repo for the latest on this effort.
+
 # Build from Source
 
 ## mySQL
