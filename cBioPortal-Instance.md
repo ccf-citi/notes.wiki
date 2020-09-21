@@ -137,7 +137,7 @@ sudo apt-get install -y mongodb-org
 Then to start the mongo daemon.
 
 ```
-sudo systemctl status mongod
+sudo systemctl start mongod
 ```
 
 I did not have any luck building the session service from source so I reverted to the Dockerized install. It seems to have worked.
