@@ -2,7 +2,24 @@
 
 ## Docker
 
-Docker is not setup a standard EC2 instance so it must be installed. I used the instructions in the IOExplorer production install guide.
+Docker is not setup on a standard EC2 instance so it must be installed. I used the instructions below.
+
+```
+sudo apt-get remove docker docker-engine docker.io containers runc
+sudo apt-get update && sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt-get update && sudo apt-get install docker-ce docker-ce-cli containerd.io
+sudo usermod -aG docker $USER
+sudo apt install docker-compose
+```
+
+_Exit the current shell and return with a new shell._
+
+```
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+```
 
 It seems to work well.
 
