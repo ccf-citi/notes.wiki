@@ -27,9 +27,9 @@ It seems to work well.
 
 Using `r5.xlarge` instance on EC2 as suggested by cBioPortal docs. I have attached security groups for ports 80, 443, 8080.
 
-I tried to use the standard docker but I was getting issues when loading data. I figured this was because there was a missing step with seeding or initializing the db or loader.
+I tried to use the standard docker install [instructions](https://docs.cbioportal.org/2.1.1-deploy-with-docker-recommended/docker) but I was getting issues when loading data. I figured this was because there was a missing step with seeding or initializing the db or loader.
 
-I was able to get passed the original issue with loading data. The issue was a bad `seed.sql.qz` file. The solution was to run both init scripts. There are a few options to fix this. One is to run both scripts (as previously noted). Another is to use the `seed-cbioportal_hg19_v2.7.3.sql.gz` file either by naming it `seed.sql.gz` or by making the switch in the `docker-compose.yml` file.
+I was able to get passed the original issue with loading data. The issue was a bad `seed.sql.qz` file. There are a few options to fix this. One option is to run both `init` script; the other option is to use the `seed-cbioportal_hg19_v2.7.3.sql.gz` file either by naming it `seed.sql.gz` or by making the switch in the `docker-compose.yml` file.
 
 ```
 ./init.sh
