@@ -52,6 +52,27 @@ See [issue](https://github.com/cBioPortal/cbioportal/issues/7886) on the cBioPor
 
 # Build from Source
 
+## Maven
+
+The following install did not work.
+
+```
+sudo apt-get install maven
+```
+
+Though this one did work.
+
+```
+sudo apt update
+sudo apt install maven
+```
+
+## Prepare the log4j.properties File
+
+> But you must update the following lines with paths that make sense for the systems your build should target.
+
+I am not sure when _my build target_ is so I am leaving this untouched.
+
 ## mySQL
 
 I had an issue logging in to the mysql console so I used a [guide](https://stackoverflow.com/questions/33991228/what-is-the-default-root-pasword-for-mysql-5-7/50305285#50305285) on Stack Overflow.
@@ -83,6 +104,9 @@ mysql> EXIT
 # May need to restart the mysql service here
 $ mysql -u root -p
 ```
+
+Once the `root` user has access to the database, return to the guide to create the databases and user for cBioPortal.
+
 ## Building With Maven
 
 > To compile the cBioPortal source code, move into the source directory and run the following maven command:
