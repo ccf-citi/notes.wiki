@@ -1,0 +1,106 @@
+# Pre-requisites
+
+## Docker
+
+Docker is not setup a standard EC2 instance so it must be installed. I used the instructions in the IOExplorer production install guide.
+
+It seems to work well.
+
+# Deploy with Docker
+
+Using `r5.xlarge` instance on EC2 as suggested by cBioPortal docs. I have attached security groups for ports 80, 443, 8080.
+
+I tried to use the standard docker but I was getting issues when loading data. I figured this was because there was a missing step with seeding or initializing the db or loader.
+
+I was able to get passed the original issue with loading data. The issue was a bad `seed.sql.qz` file. The solution was to run both init scripts. There are a few options to fix this. One is to run both scripts (as previously noted). Another is to use the `seed-cbioportal_hg19_v2.7.3.sql.gz` file either by naming it `seed.sql.gz` or by making the switch in the `docker-compose.yml` file.
+
+```
+./init.sh
+./init_hg38.sh
+```
+
+With this change, the database will load the dataset that is pulled down during initialization.
+
+Still, I have reached another impasse. The backend has some issue getting access to the database.
+
+```
+'@'172.24.0.5' (using password: YES) Access denied for user 'cbio_user
+```
+
+Thoughts on this:
+ - it could be that the host does not match (localhost != 172.24.0.5) and that causes the denial
+ - or it could be that there is a stray ' in the username.
+
+# Build from Source
+
+## mySQL
+
+I had an issue logging in to the mysql console so I used a [guide](https://stackoverflow.com/questions/33991228/what-is-the-default-root-pasword-for-mysql-5-7/50305285#50305285) on Stack Overflow.
+
+```
+$ sudo apt install mysql-server
+$ sudo cat /etc/mysql/debian.cnf
+# take the user and pass from that output
+$ mysql -u <user> -p
+Password: <pass>
+mysql> USE mysql
+mysql> SELECT User, Host, plugin FROM mysql.user;
++------------------+-----------+-----------------------+
+| User             | Host      | plugin                |
++------------------+-----------+-----------------------+
+| root             | localhost | auth_socket           |
+| mysql.session    | localhost | mysql_native_password |
+| mysql.sys        | localhost | mysql_native_password |
+| debian-sys-maint | localhost | mysql_native_password |
++------------------+-----------+-----------------------+
+4 rows in set (0.00 sec)
+
+mysql> UPDATE user SET plugin='mysql_native_password' WHERE User='root';
+mysql> COMMIT;
+mysql> UPDATE mysql.user SET authentication_string=PASSWORD('new_password') where user='root';
+mysql> FLUSH PRIVILEGES;
+mysql> COMMIT;  // When you don't have auto-commit switched on
+mysql> EXIT
+# May need to restart the mysql service here
+$ mysql -u root -p
+```
+## Building With Maven
+
+> To compile the cBioPortal source code, move into the source directory and run the following maven command:
+
+It seemed like I was in the wrong directory when I moved into `src/` so I stepped back to `cbioportal/` and everything worked fine.
+
+## Session Service With MongoDB
+
+Since a default EC2 instance does not come with MongoDB installed, I am using the following install [instructions](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/).
+
+```
+sudo apt remove mongodb
+sudo apt remove mongodb-org
+sudo apt purge mongodb
+sudo apt autoremove
+wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
+sudo apt-get update
+sudo apt-get install -y mongodb-org
+``` 
+
+Then to start the mongo daemon.
+
+```
+sudo systemctl status mongod
+```
+
+I did not have any luck building the session service from source so I reverted to the Dockerized install. It seems to have worked.
+
+## Backend
+
+I ran server start command for the backend but it but heads with the session_service. The error amounted to a hostname was already taken. I stopped the session_service and the backend started up. I was able to visit it at 8080.
+
+## Loading Data
+
+I am looking to load some data here but the scripts require `JAVA_HOME` to be set.
+
+```
+export JAVA_HOME=/usr/lib/jvm/default-java
+```
