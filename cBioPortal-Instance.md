@@ -113,6 +113,12 @@ Once the `root` user has access to the database, return to the guide to create t
 
 It seemed like I was in the wrong directory when I moved into `src/` so I stepped back to `cbioportal/` and everything worked fine.
 
+## Import the cBioPortal Seed Database
+
+This goes smoothly. I am skipping the optional parts for now.
+
+I am using the `hg19_v2.7.3` seed version.
+
 ## Session Service With MongoDB
 
 Since a default EC2 instance does not come with MongoDB installed, I am using the following install [instructions](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/).
