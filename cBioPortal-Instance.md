@@ -144,7 +144,19 @@ sudo systemctl start mongod
 
 I did not have any luck building the session service from source. There are lots of errors while building the service and I don't know how to debug them.
 
-I reverted to the Dockerized install (which requires Docker to be installed). It seems to have worked.
+I reverted to the Dockerized install (which requires Docker to be installed).
+
+Some testing of the API:
+
+```
+$ curl -H "Content-Type: application/json" -X POST http://ec2-3-131-169-234.us-east-2.compute.amazonaws.com:8080/api/sessions/msk_portal/main_session --data '{"title": "my main portal session", "description": "this is an example"}'
+{"id":"5f6a1b7ee4b0a8a0af4e890d"}
+
+$ curl -H "Content-Type: application/json" http://ec2-3-131-169-234.us-east-2.compute.amazonaws.com:8080/api/sessions/msk_portal/main_session
+[{"id":"5f6a1b7ee4b0a8a0af4e890d","data":{"title":"my main portal session","description":"this is an example"},"source":"msk_portal","type":"main_session"}]
+```
+
+_Not using any authentication at this time._
 
 ## Backend
 
