@@ -163,7 +163,26 @@ $ curl -H "Content-Type: application/json" http://ec2-3-131-169-234.us-east-2.co
 
 _Not using any authentication at this time._
 
+It is important to change the port on which this is running. It is not obvious at this stage, but in the next stage, the backend runs at 8080 and both services cannot run on the same host. To change the ports, one must
+ - change the ports in the docker compose file,
+ - and add the `SERVER_PORT` environment variable.
+
+```
+...
+    ports:
+      - "8090:8090"
+    environment:
+      - SERVER_PORT=8090
+...
+```
+
 ## Backend
+
+In the properties file, I have set the session service source to `portal` as a generic stand in.
+
+```
+session.service.url=http://localhost:8080/session_service/api/sessions/portal/
+```
 
 I ran server start command for the backend but it but heads with the session_service. The error amounted to a hostname was already taken. I stopped the session_service and the backend started up. I was able to visit it at 8080.
 
