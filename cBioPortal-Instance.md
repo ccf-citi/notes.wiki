@@ -213,3 +213,47 @@ AttributeError: module 'yaml' has no attribute 'FullLoader'
 
 It turns out that the Python installed does not have the right version `yaml`. I will create a conda venv for cBioPortal.
 
+```
+certifi==2020.6.20
+chardet==3.0.4
+idna==2.10
+PyYAML==5.3.1
+requests==2.24.0
+urllib3==1.25.10
+```
+
+After setting up conda, creating and venv and installing the dependencies, I was able to run the validator.
+
+```
+...
+Validation of study succeeded with warnings.
+```
+
+I attempted to load data into the database but was halted by an error. Apparently the versions of the database did not match.
+
+```
+Data loading step using /home/ubuntu/cbioportal/scripts/target/scripts-3.4.12-2-g304b957b4-SNAPSHOT.jar
+
+Checked DB schema version: (expected: 2.12.6) (found: 2.7.3)
+Error, probably due to this version of the portal being out of sync with the database. Run the database migration script located at CBIOPORTAL_SRC/core/src/main/scripts/migrate_db.py before continuing.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Error occurred during data loading step. Please fix the problem and run this again to make sure study is completely loaded.
+```
+
+To run the migration script, though, there a few installs to complete. See additional documentation [here](https://github.com/cBioPortal/cbioportal/blob/master/docs/Updating-your-cBioPortal-installation.md#running-the-migration-script).
+
+```
+sudo apt-get install python3-dev default-libmysqlclient-dev
+pip install mysqlclient
+```
+
+There is a funny error on first invocation but that can be easily fixed.
+
+```
+$ python migrate_db.py --properties-file $PORTAL_HOME/portal.properties --sql $PORTAL_HOME/db-scripts/src/main/resources/migration.sql
+Invalid host config 'localhost:3306' in properties file. If you want to specify a port on local host use '127.0.0.1' instead of 'localhost'
+```
+
+The migration seems to have worked. And loading the study goes smoothly after this.
+
+
