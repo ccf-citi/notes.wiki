@@ -52,6 +52,8 @@ See [issue](https://github.com/cBioPortal/cbioportal/issues/7886) on the cBioPor
 
 # Build from Source
 
+There are a few reasons to build from source. First, I have not been able to properly deploy the dockerized version so this is the next avenue to try. Next, there are a few features that we would like to use that are not available with the dockerized deployment (i.e. new gene panels, authentication). Finally, if we want to make any changes to the instance, we will likely need to make changes to the source and build from there.
+
 ## Maven
 
 The following install did not work.
