@@ -193,3 +193,23 @@ I am looking to load some data here but the scripts require `JAVA_HOME` to be se
 ```
 export JAVA_HOME=/usr/lib/jvm/default-java
 ```
+
+This works well and I can add the gene panel data.
+
+Next, I try to validate the example dataset but it fails.
+
+```
+Traceback (most recent call last):
+  File "./validateData.py", line 5435, in <module>
+    exit_status = main_validate(parsed_args)
+  File "./validateData.py", line 5413, in main_validate
+    validate_study(study_dir, portal_instance, logger, relaxed_mode, strict_maf_checks)
+  File "./validateData.py", line 5263, in validate_study
+    validateStudyTags(tags_file_path, logger=logger)
+  File "./validateData.py", line 4768, in validateStudyTags
+    parsedYaml = yaml.load(stream, Loader=yaml.FullLoader)
+AttributeError: module 'yaml' has no attribute 'FullLoader'
+```
+
+It turns out that the Python installed does not have the right version `yaml`. I will create a conda venv for cBioPortal.
+
