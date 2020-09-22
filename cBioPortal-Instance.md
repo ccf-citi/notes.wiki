@@ -154,6 +154,11 @@ $ curl -H "Content-Type: application/json" -X POST http://ec2-3-131-169-234.us-e
 
 $ curl -H "Content-Type: application/json" http://ec2-3-131-169-234.us-east-2.compute.amazonaws.com:8080/api/sessions/msk_portal/main_session
 [{"id":"5f6a1b7ee4b0a8a0af4e890d","data":{"title":"my main portal session","description":"this is an example"},"source":"msk_portal","type":"main_session"}]
+
+$ curl -H "Content-Type: application/json" -X PUT http://ec2-3-131-169-234.us-east-2.compute.amazonaws.com:8080/api/sessions/msk_portal/main_session/5f6a1b7ee4b0a8a0af4e890d --data '{"title": "my main portal session", "description": "this is an example that has been updated"}'
+
+$ curl -H "Content-Type: application/json" http://ec2-3-131-169-234.us-east-2.compute.amazonaws.com:8080/api/sessions/msk_portal/main_session
+[{"id":"5f6a1b7ee4b0a8a0af4e890d","data":{"title":"my main portal session","description":"this is an example that has been updated"},"source":"msk_portal","type":"main_session"}]%
 ```
 
 _Not using any authentication at this time._
