@@ -181,7 +181,7 @@ It is important to change the port on which this is running. It is not obvious a
 In the properties file, I have set the session service source to `portal` as a generic stand in.
 
 ```
-session.service.url=http://localhost:8080/session_service/api/sessions/portal/
+session.service.url=http://localhost:8090/session_service/api/sessions/portal/
 ```
 
 I ran server start command for the backend but it but heads with the session_service. The error amounted to a hostname was already taken. I stopped the session_service and the backend started up. I was able to visit it at 8080.
