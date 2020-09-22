@@ -73,7 +73,7 @@ sudo apt install maven
 
 > But you must update the following lines with paths that make sense for the systems your build should target.
 
-I am not sure when _my build target_ is so I am leaving this untouched.
+I am not sure what _my build target_ is so I am leaving this untouched.
 
 ## mySQL
 
