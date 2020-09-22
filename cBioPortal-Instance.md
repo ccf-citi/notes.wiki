@@ -140,11 +140,15 @@ Then to start the mongo daemon.
 sudo systemctl start mongod
 ```
 
-I did not have any luck building the session service from source so I reverted to the Dockerized install. It seems to have worked.
+I did not have any luck building the session service from source. There are lots of errors while building the service and I don't know how to debug them.
+
+I reverted to the Dockerized install (which requires Docker to be installed). It seems to have worked.
+
+The default calls for using port 8080, but this I would like to reserve for the app; I am changing this to 8090.
 
 ## Backend
 
-I ran server start command for the backend but it but heads with the session_service. The error amounted to a hostname was already taken. I stopped the session_service and the backend started up. I was able to visit it at 8080.
+I ran server start command for the backend but it but heads with the session_service. The error amounted to a hostname was already taken. I stopped the session_service and the backend started up. I was able to visit it at 8080. (Remember to create and assign a security group for this port).
 
 ## Loading Data
 
