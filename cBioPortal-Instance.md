@@ -264,4 +264,14 @@ Invalid host config 'localhost:3306' in properties file. If you want to specify 
 
 The migration seems to have worked; loading the study goes smoothly after this.
 
+## User Authentication
+
+I would like to trial a simple authentication scheme. I will use the instructions for [SAML and OneLogin](https://docs.cbioportal.org/2.2-authorization-and-authentication/authenticating-users-via-saml).
+
+After having issues with locating the SAML metadata in the classpath, I found that after files have been added to the `portal/src/main/resources/` directory, they must be included in the war. This means that one must re-build the backend service. Changes to `portal.properties`, however, do not require the war to be rebuilt.
+
+```
+mvn -DskipTests clean install
+```
+
 
