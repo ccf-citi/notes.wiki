@@ -262,6 +262,6 @@ $ python migrate_db.py --properties-file $PORTAL_HOME/portal.properties --sql $P
 Invalid host config 'localhost:3306' in properties file. If you want to specify a port on local host use '127.0.0.1' instead of 'localhost'
 ```
 
-The migration seems to have worked. And loading the study goes smoothly after this.
+The migration seems to have worked; loading the study goes smoothly after this.
 
 
