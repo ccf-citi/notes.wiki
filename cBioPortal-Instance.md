@@ -1,5 +1,9 @@
 # Pre-requisites
 
+## AWS EC2
+
+The cBioPortal [docs](https://docs.cbioportal.org/2.1-deployment/hardware-requirements) suggest using `r5.xlarge instance with 32 GB and 4 vCPUs`. I follow this and also use 32 Gb of disk storage. I will likely need to increase this as I download and import more studies.
+
 ## Docker
 
 Docker is not setup on a standard EC2 instance so it must be installed. I used the instructions below.
@@ -184,7 +188,11 @@ In the properties file, I have set the session service source to `portal` as a g
 session.service.url=http://localhost:8090/session_service/api/sessions/portal/
 ```
 
-I ran server start command for the backend but it but heads with the session_service. The error amounted to a hostname was already taken. I stopped the session_service and the backend started up. I was able to visit it at 8080.
+Running with an authentication service was not working so I used the command without one.
+
+```
+java -jar -Dauthenticate=noauthsessionservice portal/target/dependency/webapp-runner.jar portal/target/cbioportal.war
+```
 
 ## Loading Data
 
@@ -211,7 +219,7 @@ Traceback (most recent call last):
 AttributeError: module 'yaml' has no attribute 'FullLoader'
 ```
 
-It turns out that the Python installed does not have the right version `yaml`. I will create a conda venv for cBioPortal.
+It turns out that the Python installed does not have the right `yaml` version. I will create a virtual environment with Anaconda for cBioPortal.
 
 ```
 certifi==2020.6.20
@@ -240,14 +248,14 @@ Error, probably due to this version of the portal being out of sync with the dat
 Error occurred during data loading step. Please fix the problem and run this again to make sure study is completely loaded.
 ```
 
-To run the migration script, though, there a few installs to complete. See additional documentation [here](https://github.com/cBioPortal/cbioportal/blob/master/docs/Updating-your-cBioPortal-installation.md#running-the-migration-script).
+To run the migration script, though, there are a few installs to complete. See additional [documentation](https://github.com/cBioPortal/cbioportal/blob/master/docs/Updating-your-cBioPortal-installation.md#running-the-migration-script).
 
 ```
 sudo apt-get install python3-dev default-libmysqlclient-dev
 pip install mysqlclient
 ```
 
-There is a funny error on first invocation but that can be easily fixed.
+There is a funny error on the first invocation but that can be easily fixed.
 
 ```
 $ python migrate_db.py --properties-file $PORTAL_HOME/portal.properties --sql $PORTAL_HOME/db-scripts/src/main/resources/migration.sql
