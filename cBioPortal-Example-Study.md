@@ -113,3 +113,8 @@ AURKAIP1	54998	0.378   0.003	-0.440  -0.009  0.378   0.003	-0.038  0.324
 ERCC5	2073	0.322   0.142   -0.061  0.091   -0.549	-0.003  -0.005  -0.550  -0.021
 ACPP	55	0.142   -0.061  0.091   -0.003  -0.005	0.378   0.003   -0.005	0.333
 ```
+
+### Segmented Data
+
+I am following the format (and some values) from an example [file](http://software.broadinstitute.org/software/igv/sites/cancerinformatics.org.igv/files/linked_files/example.seg) from the Broad Institute.
+
