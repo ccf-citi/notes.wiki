@@ -14,7 +14,7 @@ This page serves to document an effort to create an example dataset to explore t
 
 ### Study
 
-The study file is a `meta` file that describes the studies. Most of these fields are just descriptors for the study but others are more important. The `type_of_cancer` field is critical. For this study, I elected to follow the instructions for a pan-cancer study and use `mixed`.
+The study file is a `meta` file that describes the study. Most of these fields are just descriptors for the study but others are more important. The `type_of_cancer` field is critical. For this study, I elected to follow the instructions for a pan-cancer study and use `mixed`.
 
 ```
 type_of_cancer: mixed
