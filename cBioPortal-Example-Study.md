@@ -49,22 +49,17 @@ type-b-subtype-2        Type B SubType 2 Cancer type b subtype 2        steelblu
 
 I have left the patient and sample `meta` fields alone.
 
-I am also keeping the patient `data` field quite simple. There are 8 patients so far, though I may not need them all to demonstrate what I need. I am sticking an `NA` value in for the `DFS_MONTHS` column; I am not sure that it will work as a stand in.
+I am also keeping the patient `data` field quite simple. I am sticking an `NA` value in for the `DFS_MONTHS` column; I am not sure that it will work as a stand in.
 
 ```
-#Patient Identifier     Overall Survival Status Overall Survival (Months)       Disease Free Status     Disease Free (Months)
-#Patient identifier     Overall survival status Overall survival in months since diagnosis      Disease free status     Disease free in months since treatment
-#STRING STRING  NUMBER  STRING  NUMBER
-#1      1       1       1       1
-PATIENT_ID      OS_STATUS       OS_MONTHS       DFS_STATUS      DFS_MONTHS
-CCF-P000001     1:DECEASED      20.00   1:Recurred/Progressed   NA
-CCF-P000002     1:DECEASED      30.00   1:Recurred/Progressed   NA
-CCF-P000003     1:DECEASED      35.00   1:Recurred/Progressed   NA
-CCF-P000004     1:DECEASED      35.00   1:Recurred/Progressed   NA
-CCF-P000005     0:LIVING        12.00   0:DiseaseFree   12.00
-CCF-P000006     0:LIVING        19.00   0:DiseaseFree   19.00
-CCF-P000007     0:LIVING        32.00   0:DiseaseFree   32.00
-CCF-P000008     0:LIVING        32.00   1:Recurred/Progressed   NA
+#Patient Identifier	Overall Survival Status	Overall Survival (Months)	Disease Free Status	Disease Free (Months)
+#Patient identifier	Overall survival status	Overall survival in months since diagnosis	Disease free status	Disease free in months since treatment
+#STRING	STRING	NUMBER	STRING	NUMBER
+#1	1	1	1	1
+PATIENT_ID	OS_STATUS	OS_MONTHS	DFS_STATUS	DFS_MONTHS
+CCF-P000001	1:DECEASED	20.00	1:Recurred/Progressed	NA
+CCF-P000002	0:LIVING	32.00	0:DiseaseFree	32.00
+CCF-P000003	0:LIVING	32.00	1:Recurred/Progressed	NA
 ```
 
 With the sample `data` file, I am starting to get creative. I am using the PatientId and SampleId scheme that we have talked about with the Pathology Team. For Cancer Type, I am using the top-level types that I defined earlier. I am also introducing new codes in the OncoTree column; we'll see how that goes. I am taking a swing at Sample Type with three possible values: `primary`, `recurrence`, and `metastasis`. I would like to see how this affects the colors in the patient view. Finally, I have introduced a custom column called Diagnosis Order that will encode the order in which the diagnosis was made; this is the `DXX` part of the SampleId. It may not be necessary but it fits well in this table.
