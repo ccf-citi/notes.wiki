@@ -81,6 +81,17 @@ CCF-P000002     CCF-P000002-DO2-S202304 type_a  onco_a1 recurrence      2
 CCF-P000003     CCF-P000003-DO1-S202001 type_a  onco_a1 primary 1
 ```
 
+### Case Lists
+
+Along with the standard case lists, I have created a few custom case lists for different purposes.
+
+```
+Latest Samples        This list includes the latest sample for each patient.
+Primary Samples       This list includes samples with primary sample type.
+Recurrent Samples     This list includes samples with recurrent sample type.
+Metastatic Samples    This list includes samples with metastasis sample type.
+```
+
 ### Copy Number Data
 
 For both discrete and continuous copy number `data` files I am filling in junk values. I may return to these and drop in some more meaningful patterns later.
