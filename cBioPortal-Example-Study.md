@@ -27,7 +27,7 @@ This page serves to document an effort to create an example dataset to explore t
  - [x] Timeline Data
  - [ ] GISTIC 2.0 Data
  - [ ] Mutsig Data
- - [ ] Gene Panel Data
+ - [X] Gene Panel Data
  - [ ] Gene Set Data
  - [x] Study Tags file
  - [ ] Generic Assay
