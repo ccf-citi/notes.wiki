@@ -273,4 +273,9 @@ CCF-P000001	50	120	TREATMENT	Medical Therapy	Immunotherapy	anti-CTLA-4
 CCF-P000001	250	310	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
 CCF-P000001	450	510	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
 ```
-> 
+
+## Gene Panel
+
+There are a number of ways to add gene panel information. The most comprehensive, I believe, is the importing a gene panel; for this reason, I will move forward down this avenue.
+
+I followed these [instructions](https://docs.cbioportal.org/5.1-data-loading/data-loading/import-gene-panels) to import and update a gene panel. For some reason, the permissions for the update script are set to `644`. To run this script, one must change the permissions to `755`.
