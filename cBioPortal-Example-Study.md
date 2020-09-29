@@ -196,7 +196,7 @@ CCF-P000003-DO1-S202001	22	17264865	19897231	1638	-1.1215
 
 I have noticed something strange with the CNA plots. It seems that some of the CNA variants are lost or misrepresented. 
 
-![CNA](https://imgur.com/pQb42Km)
+[CNA Table](https://imgur.com/pQb42Km)
 
 ### Expression Data
 
