@@ -2,13 +2,36 @@ This page serves to document an effort to create an example dataset to explore t
 
 ## Goals
 
- - trial PatientId scheme
- - create patients with multiple samples
-   - some samples with multiple cancer types (metastasis)
-   - some samples with same cancer types (recurrence)
- - add timeline events for these samples
-   - explore all existing event_types
-   - test custom existing event_types
+ - [x] trial PatientId scheme
+ - [x] create patients with multiple samples
+   - [x] some samples with multiple cancer types (metastasis)
+   - [x] some samples with same cancer types (recurrence)
+ - [x] add timeline events for these samples
+   - [x] explore existing event_types
+   - [ ] test custom existing event_types
+
+## File Formats Used
+
+ - [x] Cancer Study
+ - [x] Cancer Type
+ - [x] Clinical Data
+ - [x] Discrete Copy Number Data
+ - [x] Continuous Copy Number Data
+ - [x] Segmented Data
+ - [x] Expression Data
+ - [x] Mutation Data
+ - [ ] Fusion Data
+ - [ ] Methylation Data
+ - [ ] Protein level Data
+ - [x] Case Lists
+ - [x] Timeline Data
+ - [ ] GISTIC 2.0 Data
+ - [ ] Mutsig Data
+ - [ ] Gene Panel Data
+ - [ ] Gene Set Data
+ - [x] Study Tags file
+ - [ ] Generic Assay
+ - [ ] Resource Data
 
 ## Files
 
@@ -250,3 +273,4 @@ CCF-P000001	50	120	TREATMENT	Medical Therapy	Immunotherapy	anti-CTLA-4
 CCF-P000001	250	310	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
 CCF-P000001	450	510	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
 ```
+> 
