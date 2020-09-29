@@ -225,3 +225,28 @@ ERCC5	2073	-0.2735	-0.5412	-0.0399	0.0172	1.5587	-0.4162	-0.3331	-1.2107	0.8973
 Hugo_Symbol     Entrez_Gene_Id  Center  NCBI_Build      Chromosome      Start_Position  End_Position    Strand  Variant_Classification  Variant_Type    Reference_Allele        Tumor_Seq_Allele1       Tumor_Seq_Allele2       dbSNP_RS        dbSNP_Val_Status        Tumor_Sample_Barcode    Matched_Norm_Sample_Barcode     Match_Norm_Seq_Allele1  Match_Norm_Seq_Allele2  Tumor_Validation_Allele1        Tumor_Validation_Allele2        Match_Norm_Validation_Allele1   Match_Norm_Validation_Allele2   Verification_Status     Validation_Status       Mutation_Status Sequencing_Phase        Sequence_Source Validation_Method       Score   BAM_File        Sequencer       HGVSp_Short     t_alt_count     t_ref_count     n_alt_count     n_ref_count
 TP53            CCF     GRCh37  17      7578253 7578253 0       Missense_Mutation       SNP     C       C       A                       CCF-P000001-D01-S202001                                                                                                                                         p.G199V
 ```
+
+### Timeline Data
+
+I got a chance to play around with some of the many Timeline options. There are a number of solid standard options; dataset designers can also add custom columns to any row. Though these custom columns do not show on the plot, they do appear in the hover pop-up.
+
+```
+PATIENT_ID	START_DATE	STOP_DATE	EVENT_TYPE	SPECIMEN_REFERENCE_NUMBER	SPECIMEN_SITE	SPECIMEN_TYPE	SOURCE
+CCF-P000001	0		SPECIMEN	CCF-P000001-D01-S202001	A	Tissue	Cleveland
+CCF-P000001	200		SPECIMEN	CCF-P000001-D01-S202002	A	Tissue	Cleveland
+CCF-P000001	400		SPECIMEN	CCF-P000001-D02-S202103	B	Blood	Florida
+CCF-P000001	600		SPECIMEN	CCF-P000001-D02-S202104	B	Blood	Florida
+```
+
+```
+PATIENT_ID	START_DATE	STOP_DATE	EVENT_TYPE	STATUS	SOURCE
+CCF-P000001	125		STATUS	Complete Response	Cleveland
+CCF-P000001	355		STATUS	Complete Response	Cleveland
+```
+
+```
+PATIENT_ID	START_DATE	STOP_DATE	EVENT_TYPE	TREATMENT_TYPE	SUBTYPE	AGENT
+CCF-P000001	50	120	TREATMENT	Medical Therapy	Immunotherapy	anti-CTLA-4
+CCF-P000001	250	310	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
+CCF-P000001	450	510	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
+```
