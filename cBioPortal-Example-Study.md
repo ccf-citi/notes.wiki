@@ -274,7 +274,7 @@ CCF-P000001	250	310	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
 CCF-P000001	450	510	TREATMENT	Medical Therapy	Immunotherapy	anti-PD-1
 ```
 
-## Gene Panel
+### Gene Panel
 
 There are a number of ways to add gene panel information. The most comprehensive, I believe, is the importing a gene panel; for this reason, I will move forward down this avenue.
 
