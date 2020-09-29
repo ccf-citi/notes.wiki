@@ -264,6 +264,16 @@ Invalid host config 'localhost:3306' in properties file. If you want to specify 
 
 The migration seems to have worked; loading the study goes smoothly after this.
 
+## Running Instance
+
+At this time, I do not have a very good way of leaving the portal running while I am not on the box. I have developed a brief hack that should work for the time being. This hack involves running the backend with a `nohup` command, meaning no hang up. This will ensure that the process continues to run even after the session is terminated.
+
+```
+nohup java -jar -Dauthenticate=noauthsessionservice portal/target/dependency/webapp-runner.jar portal/target/cbioportal.war &
+```
+
+To stop the process, just enter the box, find the PID using `ps -ex` and run a `kill` command for the PID.
+
 ## User Authentication
 
 I would like to trial a simple authentication scheme. I will use the instructions for [SAML and OneLogin](https://docs.cbioportal.org/2.2-authorization-and-authentication/authenticating-users-via-saml).
