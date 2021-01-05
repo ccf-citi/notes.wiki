@@ -7,7 +7,7 @@
    - See pattern between different events and mutation count
    - More filtering
    - ```EGFR ERBB2 MET RET ROS1 ALK KRAS NRAS NF1 BRAF MAP2K1```
- - [Oncoprint 3 & Patient View](https://www.cbioportal.org/study/summary?id=msk_impact_2017)
+ - [Oncoprint 3 & Patient View](https://www.cbioportal.org/results?cancer_study_list=msk_impact_2017&tab_index=tab_visualize&case_set_id=msk_impact_2017_all&Action=Submit&gene_list=KRAS%250ANRAS)
    - TCGA Endomentrial Nature - `KRAS NRAS`
    - These are at same place in pathway -> don't need separate mutations
    - There is one case with both -> continue to Patient View
