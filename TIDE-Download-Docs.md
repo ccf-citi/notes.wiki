@@ -76,3 +76,6 @@ Links to BioProject and SRA. Publicly available for download.
 
  * Transcriptome
 
+### Example
+
+Riaz et al., Cell 2017 [GSE91061](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE91061)
